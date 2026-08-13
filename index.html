@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FloodSense AI — Flood Risk Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<canvas id="rain-canvas"></canvas>
+
+<div class="tide-line" id="tide-line"></div>
+
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-eyebrow">Environmental Risk Monitor · India</div>
+    <h1 class="hero-title">Flood<span class="accent">Sense</span> AI</h1>
+    <p class="hero-sub">Live environmental readings, modelled against a trained flood-risk network, for 50 cities across India.</p>
+
+    <div class="search-row">
+      <div class="search-box">
+        <input type="text" id="city-input" placeholder="Type a city — e.g. Mumbai, Guwahati, Kochi…" autocomplete="off">
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+      <button id="analyze-btn" class="analyze-btn">
+        <span>ANALYZE</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="chip-section">
+    <div class="chip-label">Select a monitored city</div>
+    <div class="chip-grid" id="chip-grid">
+      {% for city in cities %}
+      <button class="chip" data-city="{{ city }}">{{ city }}</button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="result-section" id="result-section" hidden>
+
+    <div class="result-header">
+      <div>
+        <div class="result-eyebrow">Risk assessment for</div>
+        <h2 class="result-city" id="result-city">—</h2>
+      </div>
+      <div class="risk-banner" id="risk-banner">
+        <span class="risk-icon" id="risk-icon">—</span>
+        <span class="risk-label" id="risk-label">—</span>
+      </div>
+    </div>
+
+    <div class="result-grid">
+
+      <div class="gauge-panel">
+        <svg class="gauge" viewBox="0 0 240 150" id="gauge-svg">
+          <defs>
+            <linearGradient id="gauge-fill-gradient" x1="0" y1="1" x2="1" y2="0">
+              <stop id="grad-stop-1" offset="0%"></stop>
+              <stop id="grad-stop-2" offset="100%"></stop>
+            </linearGradient>
+          </defs>
+
+          <path class="gauge-track" d="M 20 130 A 100 100 0 0 1 220 130" />
+
+          <path class="gauge-fill-arc" id="gauge-fill-arc" d="M 20 130 A 100 100 0 0 1 220 130" />
+
+          <circle id="gauge-tip" class="gauge-tip" r="7" />
+        </svg>
+        <div class="gauge-readout">
+          <span class="gauge-number" id="gauge-number">0</span><span class="gauge-percent">%</span>
+        </div>
+        <div class="gauge-caption">flood probability</div>
+      </div>
+
+      <div class="env-panel">
+        <div class="env-label">Sensor readings</div>
+        <div class="env-grid" id="env-grid"></div>
+      </div>
+
+    </div>
+
+    <div class="tips-section">
+      <div class="env-label">Recommended actions</div>
+      <div class="tips-grid" id="tips-grid"></div>
+    </div>
+
+  </section>
+
+  <section class="empty-state" id="empty-state">
+    <div class="empty-glyph">〜</div>
+    <p>Pick a city above, or type one in, then press <strong>ANALYZE</strong> to run the model.</p>
+  </section>
+
+  <footer class="footer">
+    FloodSense AI · illustrative environmental model for 50 Indian cities · not an official early-warning system
+  </footer>
+
+</div>
+
+<svg class="wave-bg" id="wave-bg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+  <path id="wave-back" d="M0,140 C 240,180 480,100 720,130 C 960,160 1200,110 1440,140 L1440,220 L0,220 Z"></path>
+  <path id="wave-front" d="M0,160 C 240,120 480,190 720,150 C 960,110 1200,170 1440,150 L1440,220 L0,220 Z"></path>
+</svg>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
